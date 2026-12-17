@@ -1,0 +1,27 @@
+name: trajectory-gate
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  replay-golden-trajectories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest
+      - name: Unit tests for the gate itself
+        run: python -m pytest -q
+      - name: Replay 100 golden trajectories against the PR's agent
+        run: python -m evalgate replay --agent evalgate.ref_agent:agent --golden golden/trajectories.jsonl --report report.md
+      - name: Publish report to the job summary (always)
+        if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: trajectory-report, path: report.md }
+# To BLOCK merges: Settings -> Branches -> Branch protection (main) -> Require status checks ->
+# select "replay-golden-trajectories". The job exits 1 on any hard trajectory failure.
