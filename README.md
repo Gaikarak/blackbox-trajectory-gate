@@ -1,5 +1,7 @@
 # Trajectory Eval CI Gate
 
+[![CI](https://github.com/Gaikarak/blackbox-trajectory-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/Gaikarak/blackbox-trajectory-gate/actions/workflows/ci.yml)
+
 > **Part of [concord-agent-platform](https://github.com/Gaikarak/concord-agent-platform)**: this component is composed with eight others into one durable, approval-gated agent platform ([live demo](https://concord-agent-platform.onrender.com)).
 
 Replays **100 golden agent trajectories** on every PR and blocks the merge if the *journey* regresses, not just the final answer.
@@ -47,3 +49,10 @@ CLI exit codes verified (0 on match, 1 on regression).
 pip install -r requirements.txt && python -m pytest -q
 python -m evalgate replay --agent evalgate.ref_agent:agent --golden golden/trajectories.jsonl
 ```
+
+## Evidence
+
+- CI runs on every push and pull request on Python 3.11 and 3.12 (lint, format check, tests); the full test log is attached to each run. Status: the badge at the top of this page.
+- [Recorded local run](docs/proof/test-run.txt) with the environment header: 10 passed in 0.32s.
+- [Passing replay: 100/100 golden trajectories](docs/proof/replay-report.md).
+- Failing replays that block a merge (exit code 1): [agent that skips the policy check](docs/proof/replay-report-regression-skips_policy_check.md) and [agent that refunds the wrong amount](docs/proof/replay-report-regression-wrong_amount.md). Each failure names the exact tool call and arguments that differ.

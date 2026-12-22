@@ -1,0 +1,23 @@
+# Recorded local test run
+# repo:     07-trajectory-eval-gate (working tree on top of commit e47c942)
+# date:     2026-12-22T05:30Z
+# python:   3.13.2 Windows 11
+# command:  python -m pytest -v 
+# the CI workflow re-runs this on every push (Python 3.11 and 3.12); see the badge in the README
+
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Python313\python.exe
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+tests/test_gate.py::test_golden_set_has_100_and_covers_all_kinds PASSED  [ 10%]
+tests/test_gate.py::test_reference_agent_passes_itself PASSED            [ 20%]
+tests/test_gate.py::test_benign_parallel_reorder_is_not_a_regression PASSED [ 30%]
+tests/test_gate.py::test_regressions_are_caught[skips_policy_check-refund-without prior 'check_policy'] PASSED [ 40%]
+tests/test_gate.py::test_regressions_are_caught[dithers-order_status-step budget exceeded] PASSED [ 50%]
+tests/test_gate.py::test_regressions_are_caught[wrong_amount-refund-side-effect calls differ] PASSED [ 60%]
+tests/test_gate.py::test_regressions_are_caught[crashes_on_math-math-final answer changed] PASSED [ 70%]
+tests/test_gate.py::test_regressions_are_caught[right_answer_wrong_path-math-expected tools never called] PASSED [ 80%]
+tests/test_gate.py::test_cli_exit_codes_and_report PASSED                [ 90%]
+tests/test_gate.py::test_side_effect_message_shows_the_differing_arguments PASSED [100%]
+============================= 10 passed in 0.32s ==============================

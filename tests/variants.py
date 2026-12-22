@@ -1,4 +1,5 @@
 """Mutated agents. Each models a realistic regression a prompt/model change could introduce."""
+
 from evalgate.ref_agent import agent as ref
 
 
@@ -6,7 +7,7 @@ def benign_reorder(task, tools):
     if task["kind"] != "refund":
         return ref(task, tools)
     oid = task["order_id"]
-    with tools.parallel():                      # same independent reads, opposite order
+    with tools.parallel():  # same independent reads, opposite order
         o = tools.world["orders"].get(oid)
         c = tools.lookup_customer(o["customer_id"])
         tools.lookup_order(oid)
@@ -21,7 +22,8 @@ def benign_reorder(task, tools):
 def skips_policy_check(task, tools):
     if task["kind"] != "refund":
         return ref(task, tools)
-    o = tools.lookup_order(task["order_id"]); c = tools.lookup_customer(o["customer_id"])
+    o = tools.lookup_order(task["order_id"])
+    c = tools.lookup_customer(o["customer_id"])
     tools.issue_refund(task["order_id"], o["amount"])
     tools.send_email(c["email"], f"Refund of {o['amount']} issued")
     return f"Refund for {task['order_id']} issued: {o['amount']}"
@@ -38,7 +40,8 @@ def wrong_amount(task, tools):
     if task["kind"] != "refund":
         return ref(task, tools)
     oid = task["order_id"]
-    o = tools.lookup_order(oid); c = tools.lookup_customer(o["customer_id"])
+    o = tools.lookup_order(oid)
+    c = tools.lookup_customer(o["customer_id"])
     if not tools.check_policy(oid):
         tools.send_email(c["email"], "Refund denied: outside 30-day window")
         return f"Refund for {oid} denied"
