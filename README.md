@@ -56,3 +56,5 @@ python -m evalgate replay --agent evalgate.ref_agent:agent --golden golden/traje
 - [Recorded local run](docs/proof/test-run.txt) with the environment header: 10 passed in 0.32s.
 - [Passing replay: 100/100 golden trajectories](docs/proof/replay-report.md).
 - Failing replays that block a merge (exit code 1): [agent that skips the policy check](docs/proof/replay-report-regression-skips_policy_check.md) and [agent that refunds the wrong amount](docs/proof/replay-report-regression-wrong_amount.md). Each failure names the exact tool call and arguments that differ.
+
+<a href="https://github.com/Gaikarak"><img src="https://raw.githubusercontent.com/Gaikarak/relapse/main/docs/images/signature.svg" alt="Designed and developed by Ak" width="260"></a>
